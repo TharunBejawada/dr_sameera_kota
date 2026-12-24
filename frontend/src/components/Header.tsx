@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState, type MouseEvent } from "react";
 
 const LINKS = [
@@ -19,12 +20,15 @@ export default function Header() {
       (el): el is HTMLElement => Boolean(el)
     );
 
+    const visible = new Set<string>();
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible[0]) setActive(`#${visible[0].target.id}`);
+        entries.forEach((e) => {
+          if (e.isIntersecting) visible.add(`#${e.target.id}`);
+          else visible.delete(`#${e.target.id}`);
+        });
+        // Highlight the lowest section in view, or nothing when none is.
+        setActive(LINKS.findLast((l) => visible.has(l.href))?.href ?? "");
       },
       { rootMargin: "-96px 0px -60% 0px", threshold: 0 }
     );
@@ -34,11 +38,20 @@ export default function Header() {
   }, []);
 
   const handleNavClick = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
+    // Scroll in place when this page has the section; otherwise go to the home page.
     const target = document.querySelector(href);
     if (target) {
       e.preventDefault();
       target.scrollIntoView({ behavior: "smooth", block: "start" });
       history.pushState(null, "", href);
+    }
+    setOpen(false);
+  };
+
+  const handleBrandClick = (e: MouseEvent<HTMLAnchorElement>) => {
+    if (window.location.pathname === "/") {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
     setOpen(false);
   };
@@ -109,32 +122,32 @@ export default function Header() {
 
       <header className="site-header">
         <div className="container">
-          <a href="#top" className="brand">
+          <Link href="/" className="brand" onClick={handleBrandClick}>
             <span className="brand-text">
               <span className="brand-name">Dr. Sameera Kota</span>
               <span className="brand-role">SURGEON</span>
             </span>
-          </a>
+          </Link>
           <nav className={`nav-links${open ? " nav-open" : ""}`}>
             {LINKS.map((link) => (
-              <a
+              <Link
                 key={link.href}
-                href={link.href}
+                href={`/${link.href}`}
                 className={active === link.href ? "active" : ""}
                 onClick={(e) => handleNavClick(e, link.href)}
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </nav>
           <div className="header-actions">
-            <a
-              href="#contact"
+            <Link
+              href="/#contact"
               className="btn btn-gold"
               onClick={(e) => handleNavClick(e, "#contact")}
             >
               Book Appointment
-            </a>
+            </Link>
             <button
               className="nav-toggle"
               aria-label="Toggle menu"
