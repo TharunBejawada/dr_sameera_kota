@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Footer() {
   return (
     <footer className="site-footer">
@@ -30,7 +32,7 @@ export default function Footer() {
             </div>
 
             <div className="footer-cta">
-              <a href="#contact" className="btn btn-gold">Book an Appointment</a>
+              <Link href="/#contact" className="btn btn-gold">Book an Appointment</Link>
               <a href="tel:+918125205698" className="btn btn-outline">Call us at +91 81252 05698</a>
             </div>
 
@@ -75,11 +77,11 @@ export default function Footer() {
           <div className="footer-col">
             <h5>Quick Links</h5>
             <ul>
-              <li><a href="#about">About</a></li>
-              <li><a href="#expertise">Expertise</a></li>
-              <li><a href="#procedures">Procedures</a></li>
-              <li><a href="#experience">Experience</a></li>
-              <li><a href="#contact">Contact</a></li>
+              <li><Link href="/#about">About</Link></li>
+              <li><Link href="/#expertise">Expertise</Link></li>
+              <li><Link href="/#procedures">Procedures</Link></li>
+              <li><Link href="/#experience">Experience</Link></li>
+              <li><Link href="/#contact">Contact</Link></li>
             </ul>
           </div>
           <div className="footer-col">
@@ -88,6 +90,7 @@ export default function Footer() {
               <li>General Surgery</li>
               <li>Laparoscopic Surgery</li>
               <li>Surgical Consultation</li>
+              <li><Link href="/female-proctologist-in-hyderabad">Proctology for Women</Link></li>
             </ul>
           </div>
         </div>

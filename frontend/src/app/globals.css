@@ -610,9 +610,8 @@ section[id] { scroll-margin-top: 90px; }
 /* ===== Floating contact buttons ===== */
 .floating-contact {
   position: fixed;
-  top: 50%;
-  right: 20px;
-  transform: translateY(-50%);
+  right: 24px;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
   z-index: 70;
   display: flex;
   flex-direction: column;
@@ -634,6 +633,6 @@ section[id] { scroll-margin-top: 90px; }
 .floating-call { background: var(--navy); }
 
 @media (max-width: 620px) {
-  .floating-contact { right: 14px; gap: 12px; }
+  .floating-contact { right: 14px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); gap: 12px; }
   .floating-btn { width: 46px; height: 46px; }
 }
